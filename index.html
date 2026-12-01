@@ -107,6 +107,65 @@ input{background:var(--bg);border:1px solid var(--line);border-radius:12px;paddi
 #serai-key-scene .ks-bottom{bottom:max(18px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){#serai-key-scene *{transition:none!important;animation:none!important}}
+
+/* Cinematic entrance treatment inspired by the supplied reference */
+#serai-key-scene{background:radial-gradient(ellipse at 50% 43%,#29303c 0%,#11151d 45%,#030407 100%)}
+#serai-key-scene .ks-stage{inset:0;perspective:1500px;perspective-origin:50% 48%;background:radial-gradient(ellipse at 50% 60%,#5b452b22,transparent 55%)}
+#serai-key-scene .ks-facade{position:absolute;inset:-18%;background-color:#1b1d24;background-image:radial-gradient(ellipse at 50% 56%,#8c633522,transparent 44%),linear-gradient(335deg,#0005 23px,transparent 23px),linear-gradient(155deg,#0005 23px,transparent 23px),linear-gradient(335deg,#ffffff08 23px,transparent 23px),linear-gradient(155deg,#ffffff08 23px,transparent 23px);background-size:100% 100%,58px 58px,58px 58px,58px 58px,58px 58px;box-shadow:inset 0 0 190px #000;transform:scale(1.18);transition:transform 2.2s cubic-bezier(.2,.8,.2,1),filter 2s}
+#serai-key-scene .ks-facade:before{content:"";position:absolute;left:0;right:0;top:17%;height:16px;background:linear-gradient(#424653,#14171e);border-block:2px solid #596071;box-shadow:0 15px 28px #000b}
+#serai-key-scene .ks-facade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:23%;background:linear-gradient(#181b22,#07090d);border-top:5px solid #343946}
+#serai-key-scene .ks-window{position:absolute;top:29%;width:clamp(48px,8vw,120px);height:clamp(95px,19vh,220px);border:7px solid #303541;background:radial-gradient(ellipse at 50% 60%,#ffd18a99,#a65c2233 58%,#090d14);box-shadow:0 10px 30px #000b,inset 0 0 28px #e9a94a55}
+#serai-key-scene .ks-window:before{content:"";position:absolute;inset:50% 0 auto;height:3px;background:#f3d7a366;box-shadow:0 0 18px #f6b95b88}
+#serai-key-scene .ks-window:after{content:"";position:absolute;inset:0 50% 0 auto;width:3px;background:#f3d7a366}
+#serai-key-scene .ks-window.w1{left:8%}#serai-key-scene .ks-window.w2{left:23%}#serai-key-scene .ks-window.w3{right:23%}#serai-key-scene .ks-window.w4{right:8%}
+#serai-key-scene .ks-arch{position:absolute;left:50%;top:50%;width:clamp(270px,38vw,490px);height:min(78vh,700px);transform:translate(-50%,-44%);border:15px solid #343844;border-bottom:0;border-radius:150px 150px 0 0;background:linear-gradient(90deg,#11151c,#393d47 13%,#1a1d25 88%,#080a0e);box-shadow:0 0 0 3px #080a0e,0 35px 80px #000d,inset 0 0 20px #ffffff16;z-index:2}
+#serai-key-scene .ks-arch:before{content:"";position:absolute;inset:16px 15px 0;border:2px solid #b68a5255;border-bottom:0;border-radius:130px 130px 0 0;pointer-events:none}
+#serai-key-scene .ks-arch .ks-door-wrap{position:absolute;inset:16px 15px 0;width:auto;height:auto;min-width:0;min-height:0;transform:none;filter:drop-shadow(18px 20px 24px #000b)}
+#serai-key-scene .ks-door-wrap .ks-frame{display:none}
+#serai-key-scene .ks-interior{inset:0;background:radial-gradient(ellipse at 50% 45%,#fff9df 0%,#f3ce88 30%,#a76c35 62%,#20150e 100%);box-shadow:inset 0 0 100px #5c321a}
+#serai-key-scene .ks-interior:after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:38%;background:linear-gradient(0deg,#f8dca4aa,transparent);filter:blur(18px)}
+#serai-key-scene .ks-door{background:repeating-linear-gradient(90deg,#351a0b 0 7px,#482511 8px 11px,#5c3017 12px 19px,#3b1d0c 20px 25px),linear-gradient(135deg,#70401f,#2c1608);border:5px solid #241207;box-shadow:inset 0 0 30px #080402,inset 5px 0 18px #d18b4b33,5px 0 18px #0009}
+#serai-key-scene .ks-door:before{inset:5% 7%;border:5px solid #261307;background:linear-gradient(145deg,#6a391b,#351909);box-shadow:inset 0 0 0 3px #b77a4055,inset 0 0 22px #120801}
+#serai-key-scene .ks-door:after{inset:9% 11%;border:2px solid #b9824c55;box-shadow:inset 0 0 0 6px #1b0d0644,inset 0 0 28px #170b05}
+#serai-key-scene .ks-panels{inset:15% 15%;gap:5%}
+#serai-key-scene .ks-panels i{border:5px solid #2a1408;background:linear-gradient(145deg,#623319,#3a1c0b);box-shadow:inset 0 0 0 2px #b77a4044,inset 0 8px 16px #100601aa,0 2px 5px #0008}
+#serai-key-scene .ks-plaque{top:5%;font-family:Cinzel,Georgia,serif;color:#f3d18b;text-shadow:0 2px 5px #000}
+#serai-key-scene .ks-handle{right:8%;top:49%;width:46px;height:12px;border-radius:8px;background:linear-gradient(180deg,#fff0a8,#b8862b 55%,#5d3c12);box-shadow:0 3px 8px #000c;transform-origin:8px center;z-index:3}
+#serai-key-scene .ks-lock{right:9.5%;top:55%;width:24px;height:24px;border:3px solid #d6a844;background:radial-gradient(circle at 35% 30%,#fff1b2,#8b5c19 60%,#211306);box-shadow:0 0 10px #f2c76a44;z-index:3}
+#serai-key-scene .ks-lock:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:10px;transform:translate(-50%,-25%);background:#1b1007;border-radius:4px}
+#serai-key-scene .ks-key{position:absolute;left:50%;top:52%;width:clamp(90px,13vw,150px);height:auto;z-index:9;opacity:0;transform:translate(-50%,-50%) rotate(-35deg) scale(.75);filter:drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 28px #ffba28);transition:left 1.05s cubic-bezier(.2,.8,.2,1),top 1.05s cubic-bezier(.2,.8,.2,1),transform 1.05s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#serai-key-scene.key-visible .ks-key{opacity:1}
+#serai-key-scene.key-inserted .ks-key{left:calc(50% + clamp(58px,9vw,108px));top:53%;transform:translate(-50%,-50%) rotate(90deg) scale(.56)}
+#serai-key-scene.key-turned .ks-key{transform:translate(-50%,-50%) rotate(180deg) scale(.5);filter:drop-shadow(0 0 20px #fff2a0)}
+#serai-key-scene.key-turned .ks-lock{box-shadow:0 0 30px 12px #ffdb72aa}
+#serai-key-scene.key-turned .ks-handle{transform:rotate(28deg)}
+#serai-key-scene .ks-light-flood{position:absolute;inset:-20%;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(circle at 52% 52%,#fff 0%,#fff6d5dd 35%,#ffd779aa 72%,transparent 100%);transition:opacity 1s ease}
+#serai-key-scene.opened .ks-light-flood{opacity:.5}
+#serai-key-scene.opened .ks-facade{transform:scale(1.45);filter:brightness(.65)}
+#serai-key-scene .ks-door{transition:transform 2.5s cubic-bezier(.22,1,.36,1)}
+#serai-key-scene .ks-door.open{transform:rotateY(-112deg)}
+#serai-key-scene .ks-spark{position:absolute;z-index:8;width:4px;height:4px;border-radius:50%;background:#ffe7a1;box-shadow:0 0 12px 4px #ffce66;opacity:0;pointer-events:none}
+#serai-key-scene.opened .ks-spark{animation:ks-spark-rise 2.4s ease-out infinite}
+#serai-key-scene.opened .ks-spark:nth-child(2n){animation-delay:.7s}
+#serai-key-scene.opened .ks-spark:nth-child(3n){animation-delay:1.3s}
+#serai-key-scene .ks-copy{z-index:10;text-shadow:0 2px 18px #000}
+#serai-key-scene .ks-bottom{z-index:11}
+@keyframes ks-spark-rise{0%{opacity:0;transform:translateY(35px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(-100px) scale(1.3)}}
+@media(max-width:760px){
+#serai-key-scene .ks-facade{inset:-8%;background-size:100% 100%,44px 44px,44px 44px,44px 44px,44px 44px}
+#serai-key-scene .ks-window{top:39%;height:110px;width:42px;border-width:4px}
+#serai-key-scene .ks-window.w1{left:2%}#serai-key-scene .ks-window.w2{left:15%}#serai-key-scene .ks-window.w3{right:15%}#serai-key-scene .ks-window.w4{right:2%}
+#serai-key-scene .ks-arch{top:57%;width:min(76vw,350px);height:53vh;min-height:330px;transform:translate(-50%,-45%);border-width:11px}
+#serai-key-scene .ks-arch .ks-door-wrap{inset:12px 10px 0}
+#serai-key-scene .ks-key{top:65%;width:105px}
+#serai-key-scene.key-inserted .ks-key{left:calc(50% + 22vw);top:65%}
+#serai-key-scene .ks-copy{top:13%;left:22px;width:calc(100% - 44px)}
+#serai-key-scene .ks-room{font-size:48px}
+#serai-key-scene .ks-sub{font-size:11px}
+#serai-key-scene .ks-status{margin-top:9px}
+#serai-key-scene .ks-stage{overflow:hidden}
+}
+
 </style>
 </head>
 <body>
@@ -338,13 +397,14 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
  <div class="ks-grain"></div>
  <div class="ks-top"><div><div class="ks-brand">SERAI OS · SECURE ACCESS</div><div class="text-xs text-white/55 mt-1">THE GRAND IVORY · JAIPUR</div></div><button class="ks-close" onclick="closeKeyScene()" aria-label="Close digital key">×</button></div>
  <div class="ks-copy"><div class="ks-eyebrow">Your digital room key</div><div class="ks-room">304</div><div class="ks-sub">Welcome back, Rohan. Your suite is ready.<br>Floor 3 · Luxury Suite · Valid for your stay</div><div class="ks-status"><span class="ks-dot"></span><span id="ks-state">Secure key verified</span></div></div>
- <div class="ks-stage"><div class="ks-hall"></div><div class="ks-sconce"></div><div class="ks-floor"></div>
-  <div class="ks-door-wrap"><div class="ks-frame"></div><div class="ks-interior"><div class="ks-lamp"></div><div class="ks-room-glow"></div></div>
-   <div class="ks-door" id="ks-door"><div class="ks-plaque">304</div><div class="ks-panels"><i></i><i></i></div><div class="ks-handle"></div><div class="ks-lock"></div></div>
-   <div class="ks-scan"></div><div class="ks-unlock-ring"></div>
+ <div class="ks-stage"><div class="ks-facade"></div><div class="ks-window w1"></div><div class="ks-window w2"></div><div class="ks-window w3"></div><div class="ks-window w4"></div>
+  <div class="ks-arch"><div class="ks-interior"><div class="ks-lamp"></div><div class="ks-room-glow"></div></div>
+   <div class="ks-door-wrap"><div class="ks-door" id="ks-door"><div class="ks-plaque">304</div><div class="ks-panels"><i></i><i></i></div><div class="ks-handle"></div><div class="ks-lock"></div></div></div>
   </div>
+  <svg class="ks-key" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ksGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbd2"/><stop offset=".35" stop-color="#ffd700"/><stop offset=".72" stop-color="#b87916"/><stop offset="1" stop-color="#fff2a1"/></linearGradient></defs><g fill="url(#ksGold)" stroke="#fff4bb" stroke-width="1.4"><circle cx="60" cy="88" r="19" fill="none" stroke-width="7"/><circle cx="60" cy="88" r="11" fill="none" stroke-width="1.5"/><path d="M56 20h8v49h-8zM63 22h15v7h-8v7h7v7H63z"/><circle cx="60" cy="66" r="3"/></g></svg>
+  <div class="ks-light-flood"></div><i class="ks-spark" style="left:34%;top:55%"></i><i class="ks-spark" style="left:42%;top:63%"></i><i class="ks-spark" style="left:65%;top:60%"></i><i class="ks-spark" style="left:72%;top:48%"></i><i class="ks-spark" style="left:55%;top:39%"></i><i class="ks-spark" style="left:28%;top:44%"></i>
  </div>
- <div class="ks-bottom"><div id="ks-caption">Hold your phone near the lock · Demo simulation</div><button class="ks-replay" onclick="replayKeyScene()">↻ Replay door opening</button></div>
+ <div class="ks-bottom"><div id="ks-caption">Establishing secure connection to room 304…</div><button class="ks-replay" onclick="replayKeyScene()">↻ Replay door opening</button></div>
 </div>
 <script>
 /* Browser-only demo data layer: no database, no external service calls. */
@@ -396,7 +456,7 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
   let keyTimers=[];
   function clearKeyTimers(){keyTimers.forEach(clearTimeout);keyTimers=[]}
   function closeKeyScene(){clearKeyTimers();const scene=$('#serai-key-scene');if(scene){scene.hidden=true;scene.classList.remove('scanning','opened');const door=$('#ks-door');if(door)door.classList.remove('open')}document.body.style.overflow='';}
-  function replayKeyScene(){clearKeyTimers();const scene=$('#serai-key-scene');if(!scene)return;scene.classList.remove('scanning','opened');$('#ks-door')?.classList.remove('open');$('#ks-state').textContent='Secure key verified';$('#ks-caption').textContent='Authenticating your digital key…';void scene.offsetWidth;keyTimers.push(setTimeout(()=>{scene.classList.add('scanning');$('#ks-state').textContent='Access token accepted';$('#ks-caption').textContent='Unlock signal sent to room 304';},250));keyTimers.push(setTimeout(()=>{$('#ks-door')?.classList.add('open');scene.classList.add('opened');$('#ks-state').textContent='Door unlocked · Welcome in';$('#ks-caption').textContent='Welcome to your suite';toast('Digital door opened · Demo simulation');log('Digital key preview opened · Room 304');},1450))}
+  function replayKeyScene(){clearKeyTimers();const scene=$('#serai-key-scene');if(!scene)return;scene.classList.remove('scanning','opened','key-visible','key-inserted','key-turned');$('#ks-door')?.classList.remove('open');$('#ks-state').textContent='Secure key verified';$('#ks-caption').textContent='Approaching the hotel entrance…';void scene.offsetWidth;keyTimers.push(setTimeout(()=>{scene.classList.add('key-visible');$('#ks-state').textContent='Digital key detected';$('#ks-caption').textContent='Your secure golden key is being prepared';},900));keyTimers.push(setTimeout(()=>{scene.classList.add('key-inserted');$('#ks-state').textContent='Key aligned with the lock';$('#ks-caption').textContent='Inserting key into the brass lock…';},1850));keyTimers.push(setTimeout(()=>{scene.classList.add('key-turned');$('#ks-state').textContent='Access token accepted';$('#ks-caption').textContent='Turning the key · Door mechanism released';},2950));keyTimers.push(setTimeout(()=>{$('#ks-door')?.classList.add('open');scene.classList.add('opened');$('#ks-state').textContent='Door unlocked · Welcome in';$('#ks-caption').textContent='Welcome to your suite';toast('Digital door opened · Demo simulation');log('Digital key preview opened · Room 304');},3800))}
   function closeKeySceneOnEscape(e){if(e.key==='Escape')closeKeyScene()}
   window.closeKeyScene=closeKeyScene;window.replayKeyScene=replayKeyScene;
   unlock=function(){const scene=$('#serai-key-scene');if(!scene)return;scene.hidden=false;document.body.style.overflow='hidden';replayKeyScene();document.addEventListener('keydown',closeKeySceneOnEscape,{once:true});toast('Digital key verified · demo only · no physical lock connected')};
