@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serai OS — Smart Hotel Operating System</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F9F7;--ink:#14302c;--card:#fff;--line:#d9ebe6;--teal:#12a094;--gold:#eaa93b;--mut:#5b7672;--navy:#1b3a52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Inter,sans-serif;background:var(--bg) linear-gradient(180deg,#F2F9F7 0%,#FFF8EA 45%,#EAF6FB 100%) fixed;color:var(--ink);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:45}
+.serif{font-family:Fraunces,Georgia,serif}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:.25s;box-shadow:0 1px 2px #0001,0 12px 26px -20px rgba(18,160,148,.35)}
+.hv:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(15,143,131,.5);border-color:var(--teal)}
+.btn{background:var(--teal);color:#fff;font-weight:700;border-radius:12px;padding:.6rem 1.1rem;font-size:14px;transition:.2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.96)}
+.btn.g{background:linear-gradient(135deg,#e8b04a,#c98a1c);color:#1a1204}
+.btn.g::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:sh 3s infinite}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.s{padding:.35rem .8rem;font-size:12px;border-radius:10px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:#0f8f8322;color:var(--teal)}
+.a{animation:up .55s cubic-bezier(.16,1,.3,1) both}
+.si{display:flex;gap:.7rem;align-items:center;width:100%;padding:.65rem .8rem;border-radius:12px;font-size:14px;font-weight:600;color:var(--mut);transition:.2s;text-align:left;position:relative}
+.si:hover{background:var(--line);color:var(--ink);transform:translateX(3px)}
+.si.on{background:var(--navy);color:#f3d28a}.si.on::before{content:"";position:absolute;left:-8px;top:20%;bottom:20%;width:4px;border-radius:4px;background:var(--gold)}
+#side{width:250px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+@media(max-width:1023px){#side{position:fixed;z-index:40;top:0;bottom:0;left:0;padding-top:calc(70px + env(safe-area-inset-top,0px));background:var(--bg);transform:translateX(-105%);border-right:1px solid var(--line)}#side.open{transform:none}}
+select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;font-weight:700;font-size:14px;color:var(--ink)}
+input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;width:100%;font-size:14px}
+.tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--line)}
+.row.done{opacity:.5}.row.done b{text-decoration:line-through}
+.star{color:#cbbf9f;font-size:34px;transition:.3s;cursor:pointer}.star.on{color:#f2b01e;transform:scale(1.2) rotate(-8deg)}
+.bar{transition:height 1s cubic-bezier(.16,1,.3,1)}
+.toast{background:var(--navy);color:#fff;padding:.7rem 1rem;border-radius:14px;font-size:13px;font-weight:600;border-left:4px solid var(--gold);animation:ti .35s both;box-shadow:0 12px 30px #0004}
+.win{height:34px;border-radius:6px;animation:tw 4s infinite}
+.mq{display:flex;gap:2.5rem;width:max-content;animation:mq 28s linear infinite}
+.ringx{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:99px;border:2px solid var(--gold);animation:ring 1.8s infinite}
+.door{transition:transform 1s cubic-bezier(.7,0,.2,1);transform-origin:left;background:#8a5a2b}.door.open{transform:perspective(500px) rotateY(-70deg)}
+.rv{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@keyframes gw{from{width:0}}@keyframes gh{from{height:0}}
+@keyframes sh{to{transform:translateX(320%) skewX(-18deg)}}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@keyframes tw{0%,100%{background:#ffffff14}50%{background:#f6c75a}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(2.4);opacity:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ti{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fl{animation:fl 5s ease-in-out infinite}.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+</style>
+</head>
+<body>
+<div id="toasts" class="fixed right-4 z-[70] space-y-2" style="top:calc(env(safe-area-inset-top,0px) + 70px)"></div>
+
+<!-- BOOT TRANSITION -->
+<div id="boot" class="fixed inset-0 z-[60] flex flex-col items-center justify-center text-white" style="background:#061018;transform:translateY(100%);transition:transform .8s cubic-bezier(.76,0,.24,1)">
+  <div class="relative w-24 h-24 grid place-items-center"><div class="ringx"></div><div class="ringx" style="animation-delay:.9s"></div><div class="serif text-5xl text-[#f3d28a]">S</div></div>
+  <h2 class="serif text-3xl mt-6">Serai OS</h2><p id="bt" class="text-sm text-white/60 mt-2 h-5">Booting…</p>
+  <div class="w-56 h-1 bg-white/10 rounded mt-6 overflow-hidden"><div id="bp" class="h-full" style="width:0;background:linear-gradient(90deg,#d99a2b,#0f8f83);transition:width 2.4s linear"></div></div>
+</div>
+
+<!-- LANDING -->
+<div id="land">
+<header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"><span class="serif text-2xl font-bold flex items-center gap-2"><span class="w-9 h-9 rounded-lg grid place-items-center text-[#f3d28a]" style="background:var(--navy)">S</span>Serai OS</span><button class="btn g s" onclick="launch('owner')">View full demo →</button></header>
+<main class="max-w-6xl mx-auto px-4">
+  <div class="grid lg:grid-cols-2 gap-10 items-center py-8 lg:min-h-[80vh]">
+    <div><span class="pill a">The Grand Ivory · Demo Property</span>
+      <h1 class="serif text-5xl sm:text-6xl font-bold leading-[1.05] mt-4 a" style="animation-delay:.1s">Zero queue.<br><span style="color:var(--teal)">Zero paper.</span><br>Zero missed calls.</h1>
+      <p class="mut mt-5 text-lg max-w-md a" style="animation-delay:.2s">One OS for owner, reception, housekeeping, kitchen, maintenance, staff and guests. From check-in to 5-star review.</p>
+      <div class="flex gap-3 mt-7 flex-wrap a" style="animation-delay:.3s"><button class="btn g" onclick="launch('owner')">View full demo →</button><button class="btn o" onclick="launch('guest')">Try as a guest</button></div>
+    </div>
+    <div class="relative a" style="animation-delay:.2s"><div class="card p-5 fl" style="background:var(--navy);border-color:#233"><p class="text-[#f3d28a] text-xs font-bold tracking-widest mb-3">LIVE PROPERTY · 12 ROOMS</p><div id="wins" class="grid grid-cols-4 gap-2.5"></div></div>
+      <div class="card p-3 text-sm font-semibold absolute -left-2 top-8 fl">📲 Room 304 key sent</div><div class="card p-3 text-sm font-semibold absolute -right-2 top-1/2 fl" style="animation-delay:-2s">🧺 Towels · ETA 2:47</div><div class="card p-3 text-sm font-semibold absolute left-6 -bottom-5 fl" style="animation-delay:-3s">⭐ 5.0 Google review</div></div>
+  </div>
+  <div class="overflow-hidden my-12 py-3 border-y text-sm font-bold tracking-wider mut" style="border-color:var(--line)"><div class="mq"><span>● DIGITAL CHECK-IN</span><span>● WHATSAPP KEYS</span><span>● NFC CONCIERGE</span><span>● AUTO-ROUTING</span><span>● SLA TIMERS</span><span>● UPI CHECK-OUT</span><span>● GST BILLS</span><span>● DIGITAL CHECK-IN</span><span>● WHATSAPP KEYS</span><span>● NFC CONCIERGE</span><span>● AUTO-ROUTING</span><span>● SLA TIMERS</span><span>● UPI CHECK-OUT</span><span>● GST BILLS</span></div></div>
+  <h2 class="serif text-3xl font-bold mb-2">7 panels. One hotel.</h2><p class="mut mb-6">Tap any panel to open it directly.</p>
+  <div id="pc" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-12"></div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+    <div class="card p-6 text-center rv"><b class="serif text-4xl" style="color:var(--teal)">30s</b><p class="text-sm mut mt-1">Average check-in</p></div>
+    <div class="card p-6 text-center rv"><b class="serif text-4xl" style="color:var(--gold)">3 min</b><p class="text-sm mut mt-1">Service delivery SLA</p></div>
+    <div class="card p-6 text-center rv"><b class="serif text-4xl" style="color:var(--teal)">0</b><p class="text-sm mut mt-1">Missed guest calls</p></div>
+    <div class="card p-6 text-center rv"><b class="serif text-4xl" style="color:var(--gold)">4.8★</b><p class="text-sm mut mt-1">Average guest rating</p></div>
+  </div>
+  <h2 class="serif text-3xl font-bold mb-2 rv">How it works</h2><p class="mut mb-6 rv">From booking to 5-star review in four taps.</p>
+  <div id="hw" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"></div>
+  <h2 class="serif text-3xl font-bold mb-2 rv">Every feature your hotel needs</h2><p class="mut mb-6 rv">Digital, instant and paperless.</p>
+  <div id="ft" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"></div>
+  <h2 class="serif text-3xl font-bold mb-6 rv">Loved by hoteliers</h2>
+  <div class="grid md:grid-cols-3 gap-4 mb-20">
+    <div class="card p-6 rv"><p class="text-[#eaa93b] text-xl">★★★★★</p><p class="mt-2 text-sm">Our front desk queue vanished. Guests walk straight to their rooms.</p><b class="block mt-4 text-sm">Rakesh J. · Boutique owner</b></div>
+    <div class="card p-6 rv" style="transition-delay:.1s"><p class="text-[#eaa93b] text-xl">★★★★★</p><p class="mt-2 text-sm">Housekeeping knows every request in seconds. SLA timers keep the team sharp.</p><b class="block mt-4 text-sm">Neha K. · Operations head</b></div>
+    <div class="card p-6 rv" style="transition-delay:.2s"><p class="text-[#eaa93b] text-xl">★★★★★</p><p class="mt-2 text-sm">Google reviews jumped from 4.1 to 4.7 in two months.</p><b class="block mt-4 text-sm">Sanjay M. · GM, 40 rooms</b></div>
+  </div>
+  <h2 class="serif text-3xl font-bold mb-6 rv">Simple pricing</h2>
+  <div id="pr" class="grid md:grid-cols-3 gap-4 mb-20"></div>
+  <h2 class="serif text-3xl font-bold mb-6 rv">Questions</h2>
+  <div class="space-y-3 mb-20 max-w-3xl">
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Do guests need to install an app?</summary><p class="text-sm mut mt-2">No. Everything works through WhatsApp and the NFC card, so there is nothing to download.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">How long does setup take?</summary><p class="text-sm mut mt-2">Most hotels go live in 48 hours, including NFC cards for every room.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Does it handle GST and UPI?</summary><p class="text-sm mut mt-2">Yes. GST invoices are generated automatically and sent on WhatsApp after UPI payment.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Can I manage multiple properties?</summary><p class="text-sm mut mt-2">Yes. The owner panel supports branches with one combined dashboard.</p></details>
+  </div>
+  <div class="rounded-3xl p-10 text-center mb-16 rv" style="background:linear-gradient(135deg,#d3f1ea,#fdeec9)"><h2 class="serif text-4xl font-bold">See the whole hotel in action</h2><p class="mut mt-2 mb-6">Seven panels, 54 features, one tap away.</p><button class="btn g" onclick="launch('owner')">View full demo →</button></div>
+  <p class="text-center text-xs mut pb-10">Serai OS · Demo by codvex.dev · all data is simulated</p>
+</main></div>
+
+<!-- APP -->
+<div id="app" hidden>
+<header class="sticky z-40 border-b" style="top:env(safe-area-inset-top,0px);background:var(--bg);border-color:var(--line)">
+  <div class="px-3 py-2.5 flex items-center gap-2 sm:gap-3">
+    <button class="btn o s lg:hidden text-base" onclick="$('#side').classList.toggle('open')">☰</button>
+    <span class="serif text-xl font-bold hidden sm:flex items-center gap-2"><span class="w-8 h-8 rounded-lg grid place-items-center text-[#f3d28a]" style="background:var(--navy)">S</span>Serai OS</span>
+    <select id="sel" onchange="pick(this.value)" aria-label="Switch panel"></select>
+    <span class="flex-1"></span>
+    <button class="btn g s" onclick="sim()">⚡ Simulate</button><button class="btn o s" onclick="home()">← Site</button>
+  </div>
+</header>
+<div class="flex">
+  <aside id="side" class="shrink-0 p-3 space-y-1 lg:sticky lg:self-start overflow-y-auto" style="top:calc(58px + env(safe-area-inset-top,0px));height:calc(100vh - 58px)"></aside>
+  <main id="main" class="flex-1 min-w-0 p-4 sm:p-6 max-w-5xl"></main>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),now=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const S={rev:142800,reqs:[],log:['Serai OS online · 12 rooms synced'],folio:[['2 Nights Luxury Suite',8500]],rooms:[],paid:false};
+const RS={in:['Checked In','#0f766e'],cl:['Cleaning','#d97706'],vip:['VIP Guest','#7c3aed'],rd:['Ready','#16a34a'],ooo:['Maintenance','#dc2626']},KS=Object.keys(RS);
+['in','cl','vip','rd','in','rd','in','cl','rd','in','ooo','rd'].forEach((s,i)=>S.rooms.push({n:301+i,s}));
+const occ=()=>Math.round(S.rooms.filter(r=>r.s!='rd'&&r.s!='ooo').length/12*100);
+const SV=[['💧','Mineral Water','st',0],['🧺','Fresh Towels','hk',0],['🧹','Room Cleaning','hk',0],['🛏️','Extra Pillows','hk',0],['🛎️','Late Check-out','st',600]];
+const FD=[['🍕','Truffle Pizza',499],['🍔','Club Sandwich',349],['🍜','Ramen Bowl',399],['🍰','Tiramisu',249],['☕','Filter Coffee',129],['🥗','Greek Salad',299]];
+const TN={hk:'Housekeeping',kt:'Kitchen',st:'Staff'};
+
+/* page spec: k kpis, b bars, sp special, f form, btn, l list "title|sub|tag;..." , a row action */
+const D={
+owner:{n:'Owner',i:'👑',p:[
+['Overview','📊',{k:[['Occupancy',()=>occ()+'%'],['Revenue Today',()=>fmt(S.rev)],['ADR','₹7,450'],['Open Requests',()=>S.reqs.length]],b:[['M','T','W','T','F','S','Today'],[48,62,55,71,88,96,'rev']],sp:'feed'}],
+['Revenue','💰',{k:[['RevPAR','₹6,850'],['Rooms','₹98,400'],['F&B','₹31,200'],['Spa','₹13,200']],b:[['W1','W2','W3','W4'],[60,72,81,94]]}],
+['Room Board','🛏️',{sp:'rooms'}],
+['Bookings','📅',{l:'Rohan Sharma · Suite 304|2 nights · Direct|₹17,000;Anita Desai · Deluxe 210|3 nights · MakeMyTrip|₹21,600;Karan Mehta · Std 105|1 night · Walk-in|₹4,200',a:'Confirm'}],
+['Staff & Payroll','👥',{k:[['On duty','18'],['Payroll','₹4.2L'],['Overtime','12h']],l:'Vikram · Housekeeping|Shift 7am–3pm|Present;Meera · Reception|Shift 3pm–11pm|Present;Imran · Kitchen|Shift 9am–5pm|Late 8m',a:'Approve'}],
+['Housekeeping','🧹',{k:[['Clean','7'],['Dirty','3'],['Inspecting','2']],l:'Room 302|Checkout clean|Vikram;Room 308|Deep clean|Meera;Room 306|Inspection|Supervisor',a:'Assign'}],
+['Reviews','⭐',{k:[['Rating','4.8★'],['Google','4.6★'],['Reviews','312']],l:'Rohan S.|Best smart hotel experience ever!|5★;Anita D.|Towels in 3 mins. Wow.|5★;Vikram T.|Wi-Fi was slow in 210|3★',a:'Reply'}],
+['Inventory','📦',{l:'Mineral water|42 bottles left|Low;Bath towels|180 in stock|OK;Toiletry kits|24 left|Low',a:'Reorder'}],
+['Expenses','🧾',{k:[['Today','₹38,400'],['Month','₹9.1L'],['Margin','41%']],l:'Electricity bill|Utilities|₹62,000;Linen laundry|Vendor|₹14,500;Kitchen supplies|F&B|₹22,800',a:'Approve'}],
+['Channel Manager','🌐',{l:'MakeMyTrip|Rates synced 2 min ago|Live;Booking.com|Rates synced 5 min ago|Live;Airbnb|Out of sync|Retry',a:'Sync now'}],
+['Reports','📈',{l:'Daily revenue report|PDF · auto GST|Ready;Occupancy report|Weekly|Ready;Staff attendance|Monthly|Ready',a:'Export'}],
+['Branches & Settings','⚙️',{l:'The Grand Ivory · Jaipur|Main property|Active;Ivory Resort · Goa|Branch 2|Active;WhatsApp auto-messages|Keys, bills, reviews|ON',a:'Toggle'}]]},
+reception:{n:'Reception',i:'🛎️',p:[
+['Arrivals','🛬',{k:[['Today','14'],['Checked in','9'],['Pending','5']],l:'Rohan Sharma|Suite 304 · ID verified|2:10 PM;Pooja Nair|Deluxe 212 · ID pending|3:30 PM;Dev Malhotra|Std 105 · Pre-paid|5:00 PM',a:'Check-in'}],
+['Departures','🛫',{l:'Room 301|Folio ₹9,499|11:00 AM;Room 307|Folio ₹6,200|12:00 PM;Room 310|Late check-out|2:00 PM',a:'Check-out'}],
+['Walk-in Booking','✍️',{f:['Guest name','Room type','Nights'],btn:'Create booking'}],
+['Room Allocation','🗺️',{sp:'rooms'}],
+['Key Cards','🔑',{l:'Room 304|WhatsApp digital key|Active;Room 212|Key not sent|Pending;Room 105|NFC card|Active',a:'Issue key'}],
+['ID & Form C','🪪',{l:'Rohan Sharma|Aadhaar verified|OK;Pooja Nair|Passport scan needed|Pending',a:'Verify'}],
+['Billing','🧾',{k:[['Open folios','11'],['Collected',()=>fmt(S.rev)],['Due','₹38,000']],l:'Room 304|Suite + pizza|₹9,499;Room 301|Suite|₹8,500',a:'Settle'}],
+['Calls & Queue','📞',{k:[['Missed calls','0'],['Lobby wait','0 min'],['Line status','Free']],l:'Intercom 304|Answered by AI desk|Done;Room 210|Wake-up call 6am|Set',a:'Log'}]]},
+housekeeping:{n:'Housekeeping',i:'🧹',p:[
+['My Tasks','✅',{sp:'q:hk'}],
+['Room Status','🛏️',{sp:'rooms'}],
+['Inspection','🔍',{l:'Bed and linen|Room 308|Check;Bathroom|Room 308|Check;Minibar|Room 308|Check',a:'Pass'}],
+['Linen Stock','🧺',{k:[['Towels','180'],['Sheets','96'],['In laundry','44']],l:'Bath towels|Pickup 4 PM|44;Bed sheets|Pickup 4 PM|30',a:'Request'}],
+['Minibar Restock','🥤',{l:'Room 302|Water ×2, Cola ×1|Due;Room 306|Chips ×3|Due',a:'Restock'}],
+['Lost & Found','🎒',{l:'Black charger|Room 301|Found;Blue umbrella|Lobby|Found',a:'Return'}],
+['Shift Report','📝',{k:[['Rooms done','9'],['Avg time','22m'],['Issues','1']],btn:'Submit report',f:['Notes']}]]},
+guest:{n:'Guest',i:'🧳',p:[
+['Digital Key','🔑',{sp:'key'}],['Room Services','🛎️',{sp:'svc'}],['Food Menu','🍽️',{sp:'food'}],['Room Controls','❄️',{sp:'ctl'}],
+['Spa & Activities','💆',{l:'Spa · 60 min massage|Today 5 PM|₹2,500;Yoga on terrace|6:30 AM|Free;City tour|10 AM|₹1,800',a:'Book'}],
+['My Bill','💳',{sp:'bill'}],['Review','⭐',{sp:'rev'}],['Local Guide','🗺️',{l:'Amer Fort|11 km · 25 min|Cab;Hawa Mahal|4 km|Cab;Johari Bazaar|3 km|Cab',a:'Book cab'}]]},
+staff:{n:'Employee',i:'👷',p:[
+['Task Queue','📋',{sp:'q:st'}],
+['Attendance','⏰',{k:[['Status','Clocked out'],['This week','38h'],['Late','0']],btn:'Clock in / out',f:[]}],
+['Shift Roster','🗓️',{l:'Mon|7am–3pm|Floor 3;Tue|7am–3pm|Floor 3;Wed|Off|—',a:'Swap'}],
+['Handover Notes','📒',{l:'Room 212 wants extra pillows|From night shift|Note;Lift 2 slow|Maintenance informed|Note',a:'Ack'}],
+['Payslip','💵',{k:[['Net pay','₹32,400'],['Overtime','₹2,100'],['Tips','₹3,850']]}],
+['Leave','🌴',{l:'Casual leave|2 days left|Available',a:'Apply'}],
+['Training','🎓',{l:'Fire safety|10 min|New;Guest etiquette|15 min|New;Serai OS basics|5 min|Done',a:'Start'}]]},
+kitchen:{n:'Kitchen',i:'👨‍🍳',p:[
+['Orders','🍳',{sp:'q:kt'}],
+['Menu Availability','📖',{l:'Truffle Pizza|In stock|ON;Ramen Bowl|In stock|ON;Tiramisu|Out of stock|OFF',a:'Toggle'}],
+['Stock','📦',{l:'Mozzarella|3 kg|Low;Flour|25 kg|OK;Milk|8 L|OK',a:'Reorder'}],
+['Prep Timers','⏲️',{k:[['Avg prep','14 min'],['Active','3'],['Late','0']]}],
+['Waste Log','🗑️',{k:[['Today','1.2 kg'],['Week','7.4 kg'],['Cost','₹1,900']],btn:'Log waste',f:['Item','Qty']}],
+['Daily Specials','⭐',{l:'Paneer Tikka Pizza|₹549|Live;Mango Panna Cotta|₹279|Live',a:'Feature'}]]},
+maint:{n:'Maintenance',i:'🔧',p:[
+['Tickets','🎫',{l:'AC not cooling|Room 306|High;Leaking tap|Room 211|Med;Bulb replace|Corridor F2|Low',a:'Resolve'}],
+['Preventive','🗓️',{l:'Lift service|Due in 3 days|Soon;Generator test|Due Friday|Soon',a:'Schedule'}],
+['Assets','🏷️',{k:[['ACs','42'],['Lifts','2'],['Generators','2']]}],
+['Vendors','🤝',{l:'CoolAir Services|AC repair|4.7★;LiftPro|Elevators|4.5★',a:'Call'}],
+['Energy','⚡',{k:[['Today','412 kWh'],['Saved','11%'],['Solar','86 kWh']],b:[['M','T','W','T','F','S','S'],[70,64,66,58,60,52,48]]}],
+['Spare Parts','⚙️',{l:'AC filters|12 left|OK;Door locks|3 left|Low',a:'Reorder'}]]}
+};
+let PN='owner',PI=0;
+
+/* ---------- actions ---------- */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3200)}
+function log(m){S.log.unshift(now()+' · '+m);S.log.length=Math.min(S.log.length,10)}
+function ask(team,item,price,room=304){S.reqs.push({id:Date.now()+Math.random(),team,item,room,t0:Date.now(),go:false});if(price){S.folio.push([item,price]);S.rev+=price}toast(item+' → '+TN[team]+' notified');log('Room '+room+' · '+item+' → '+TN[team])}
+function sim(){const a=[...SV.slice(0,4).map(s=>[s[2],s[1]]),['kt','Club Sandwich'],['kt','Filter Coffee']],x=a[Math.floor(Math.random()*a.length)];const r=[301,302,303,305,306,308][Math.floor(Math.random()*6)];ask(x[0],x[1],0,r);if(!$('#app').hidden)render()}
+function done(b,a,t){const r=b.closest('.row');r.classList.add('done');b.textContent='✔ Done';b.disabled=true;toast(a+' · '+t);log(a+' · '+t)}
+function cy(i){const r=S.rooms[i];r.s=KS[(KS.indexOf(r.s)+1)%5];log('Room '+r.n+' → '+RS[r.s][0]);toast('Room '+r.n+': '+RS[r.s][0]);render()}
+function acc(id){S.reqs.find(r=>r.id==id).go=true;render()}
+function fin(id){const r=S.reqs.find(x=>x.id==id);S.reqs=S.reqs.filter(x=>x.id!=id);toast('Delivered ✔ Room '+r.room);log(r.item+' delivered · Room '+r.room);render()}
+function pay(){if(S.paid)return;S.paid=true;toast('UPI payment received · GST bill on WhatsApp 🧾');log('Express check-out · Room 304 paid');render()}
+function star(n){$$('.star').forEach((s,i)=>s.classList.toggle('on',i<n));$('#rt').textContent=n==5?'★ Google review posted: "Best smart hotel experience ever!"':'Thanks! Feedback sent to manager.';if(n==5)toast('5-star Google review posted ⭐')}
+function unlock(){$('#dr').classList.add('open');$('#ub').disabled=true;toast('Door unlocked · welcome Rohan 🎉')}
+let T=22;function ac(d){T=Math.max(16,Math.min(28,T+d));$('#act').textContent=T+'°'}
+
+/* ---------- renderers ---------- */
+const kv=v=>typeof v=='function'?v():v;
+function cnt(el){const s=String(el.dataset.v),m=s.match(/[\d,]*\.?\d+/);if(!m){el.textContent=s;return}const n=parseFloat(m[0].replace(/,/g,'')),c=m[0].includes(','),d=m[0].includes('.');const t0=performance.now();(function t(x){const p=Math.min(1,(x-t0)/900),v=n*(1-Math.pow(1-p,3));el.textContent=s.replace(m[0],c?Math.round(v).toLocaleString('en-IN'):d?v.toFixed(1):Math.round(v));p<1&&requestAnimationFrame(t)})(t0)}
+const SPX={
+feed:()=>`<div class="card p-5 a mt-5"><b>Live feed</b><div class="mt-3 space-y-2 text-sm">${S.log.map(l=>`<p>${l}</p>`).join('')}</div></div>`,
+rooms:()=>`<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">${S.rooms.map((r,i)=>`<button onclick="cy(${i})" class="card hv a p-4 text-left" style="border-color:${RS[r.s][1]}77"><p class="text-[10px] font-bold mut">ROOM ${r.n}</p><p class="font-bold" style="color:${RS[r.s][1]}">${RS[r.s][0]}</p></button>`).join('')}</div><p class="text-xs mut mt-3">Tap a room to change its status. All panels stay in sync.</p>`,
+q:t=>{const L=S.reqs.filter(r=>r.team==t);return`<div class="space-y-3">${L.length?L.map(r=>{const l=Math.max(0,180-(Date.now()-r.t0)/1000);return`<div class="card a p-4" style="${l<30?'border-color:#ef4444':''}"><div class="flex justify-between"><b>Room ${r.room} · ${r.item}</b><b style="color:var(--gold)">${Math.floor(l/60)}:${String(Math.floor(l%60)).padStart(2,'0')}</b></div><div class="h-1.5 rounded mt-2" style="background:var(--line)"><div class="h-full rounded" style="width:${l/1.8}%;background:${l<30?'#ef4444':'var(--teal)'}"></div></div><div class="flex gap-2 mt-3 items-center">${r.go?'<span class="text-xs flex-1" style="color:var(--teal)">● On the way</span>':`<button class="btn s" onclick="acc(${r.id})">Accept</button>`}<button class="btn g s" onclick="fin(${r.id})">Delivered ✔</button></div></div>`}).join(''):`<div class="card p-10 text-center mut a">All clear ✨<br><span class="text-xs">Order as Guest or press ⚡ Simulate</span></div>`}</div>`},
+key:()=>`<div class="grid sm:grid-cols-2 gap-5"><div class="rounded-3xl p-6 text-center text-white a" style="background:var(--navy)"><p class="text-[#f3d28a] text-[10px] font-bold tracking-widest">DIGITAL KEY · FLOOR 3</p><p class="serif text-6xl my-3">304</p><p class="text-xs text-white/60">Valid 30 Nov – 02 Dec</p><button id="ub" class="btn g mt-5" onclick="unlock()">Tap to unlock</button></div><div class="card p-6 grid place-items-center a"><div class="relative w-32 h-48 rounded-t-xl overflow-hidden" style="background:#f6c75a44"><div id="dr" class="door absolute inset-0 grid place-items-center text-2xl text-white">304</div></div></div></div>`,
+svc:()=>`<div class="grid sm:grid-cols-2 gap-3">${SV.map(s=>`<div class="card a p-4 flex items-center gap-3"><span class="text-3xl">${s[0]}</span><div class="flex-1"><b>${s[1]}</b><p class="text-xs mut">${s[3]?fmt(s[3]):'Free'} · ${TN[s[2]]}</p></div><button class="btn s" onclick="ask('${s[2]}','${s[1]}',${s[3]});this.textContent='✔ Sent';this.disabled=true">Order</button></div>`).join('')}</div>`,
+food:()=>`<div class="grid sm:grid-cols-3 gap-3">${FD.map(s=>`<div class="card hv a p-4 text-center"><div class="text-4xl">${s[0]}</div><b class="block mt-2">${s[1]}</b><p class="text-xs mut mb-3">${fmt(s[2])}</p><button class="btn s" onclick="ask('kt','${s[1]}',${s[2]});this.textContent='✔ Ordered';this.disabled=true">Order now</button></div>`).join('')}</div>`,
+ctl:()=>`<div class="grid sm:grid-cols-2 gap-4"><div class="card p-5 a"><b>❄️ AC</b><div class="flex items-center gap-4 mt-4"><button class="btn o" onclick="ac(-1)">−</button><b id="act" class="serif text-4xl">${T}°</b><button class="btn o" onclick="ac(1)">+</button></div></div>${['💡 Lights','🌙 Do not disturb','📶 Wi-Fi: Grand-Ivory-304'].map(x=>`<div class="card p-5 a flex justify-between items-center"><b>${x}</b><button class="btn s o" onclick="this.textContent=this.textContent=='ON'?'OFF':'ON'">ON</button></div>`).join('')}</div>`,
+bill:()=>{const s=S.folio.reduce((a,f)=>a+f[1],0),g=Math.round(s*.05);return`<div class="card p-6 a max-w-md">${S.folio.map(f=>`<div class="flex justify-between py-1 text-sm"><span>${f[0]}</span><b>${fmt(f[1])}</b></div>`).join('')}<div class="flex justify-between py-1 text-sm mut"><span>GST 5% (auto)</span><b>${fmt(g)}</b></div><div class="flex justify-between border-t mt-3 pt-3" style="border-color:var(--line)"><b>Total</b><b class="serif text-3xl">${fmt(s+g)}</b></div><button class="btn g w-full mt-4" ${S.paid?'disabled':''} onclick="pay()">${S.paid?'✔ Paid · bill on WhatsApp':'Pay via UPI ⚡'}</button></div>`},
+rev:()=>`<div class="card p-8 text-center a max-w-md"><p class="serif text-2xl">How was your stay?</p><div class="my-4">${[1,2,3,4,5].map(i=>`<span class="star" onclick="star(${i})">★</span>`).join('')}</div><p id="rt" class="text-sm min-h-[20px]" style="color:var(--teal)"></p></div>`
+};
+function render(){const P=D[PN],pg=P.p[PI],o=pg[2];let h=`<div class="a"><span class="pill">${P.n} panel</span><h2 class="serif text-3xl font-bold mt-2 mb-5">${pg[1]} ${pg[0]}</h2></div>`;
+ if(o.k)h+=`<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">${o.k.map(k=>`<div class="card a p-4"><p class="text-[10px] font-bold mut uppercase">${k[0]}</p><p class="serif text-2xl mt-1" data-v="${kv(k[1])}"></p></div>`).join('')}</div>`;
+ if(o.b)h+=`<div class="card a p-5 mb-5"><div class="flex items-end gap-3 h-40">${o.b[0].map((x,i)=>{const v=o.b[1][i]=='rev'?S.rev/1500:o.b[1][i];return`<div class="flex-1 text-center"><div class="bar rounded-t-lg" style="height:0;background:${i==o.b[0].length-1?'var(--gold)':'var(--teal)'}" data-h="${Math.min(100,v)}%"></div><p class="text-[10px] mut mt-1">${x}</p></div>`}).join('')}</div></div>`;
+ if(o.sp){const[a,b]=o.sp.split(':');h+=SPX[a](b)}
+ if(o.f)h+=`<div class="card a p-5 mb-5 max-w-md space-y-3">${o.f.map(f=>`<input placeholder="${f}">`).join('')}<button class="btn g" onclick="toast('${o.btn} ✔');log('${o.btn}')">${o.btn}</button></div>`;
+ if(o.l)h+=`<div class="space-y-3">${o.l.split(';').map(r=>{const[t,s,g]=r.split('|');return`<div class="row card a p-4 flex items-center gap-3"><div class="flex-1 min-w-0"><b class="text-sm">${t}</b><p class="text-xs mut truncate">${s}</p></div><span class="tag">${g}</span><button class="btn s" onclick="done(this,'${o.a}','${t}')">${o.a}</button></div>`}).join('')}</div>`;
+ h+=more(P,pg);const m=$('#main');m.innerHTML=h;$$('#main .a').forEach((e,i)=>e.style.animationDelay=i*55+'ms');$$('#main [data-v]').forEach(cnt);setTimeout(()=>$$('#main .bar').forEach(b=>b.style.height=b.dataset.h),80)}
+function more(P,pg){const t=pg[0],z=t.length,tip=['Tap any row action to see live toasts and feed updates.','Use ⚡ Simulate to push a live request into every connected panel.','Switch panels from the top dropdown to see the same hotel from another role.'][z%3];
+ const ins=[['Efficiency',92,'var(--teal)'],['Guest happiness',96,'var(--gold)'],['SLA met',88,'#6aa7e8']],
+ tl=[['9:00','Shift handover completed'],['10:30','Auto-routing resolved 4 requests under 3 min'],['12:15','WhatsApp bills sent to 6 guests'],['14:00','Inventory synced with kitchen'],['16:45','Google review posted · 5★'],['18:30','Daily report generated']],
+ qa=['📄 Export PDF','📲 WhatsApp team','🔔 Set alert','📅 Schedule','🖨️ Print','🔄 Sync now'],
+ nt=['Review pending approvals|Due today','Check low-stock items|Due tomorrow','Brief the evening shift|Due 5 PM'];
+ return `<h3 class="serif text-2xl font-bold mt-12 mb-4 a">${t} · insights</h3><div class="grid sm:grid-cols-3 gap-4">${ins.map(x=>`<div class="card p-5 a"><div class="flex justify-between text-sm"><b>${x[0]}</b><b>${x[1]}%</b></div><div class="h-2.5 rounded-full mt-3" style="background:var(--line)"><div class="h-full rounded-full" style="width:${x[1]}%;background:${x[2]};animation:gw 1.2s both"></div></div></div>`).join('')}</div>
+<div class="grid lg:grid-cols-2 gap-5 mt-5"><div class="card p-5 a"><b>Today timeline</b><div class="mt-4 space-y-4">${tl.map(x=>`<div class="flex gap-3 text-sm"><span class="w-3 h-3 rounded-full mt-1 shrink-0" style="background:var(--teal);box-shadow:0 0 0 4px #12a09422"></span><div><b class="text-xs mut">${x[0]}</b><p>${x[1]}</p></div></div>`).join('')}</div></div>
+<div class="card p-5 a"><b>Weekly performance</b><div class="flex items-end gap-3 h-52 mt-4">${['M','T','W','T','F','S','S'].map((d,i)=>`<div class="flex-1 text-center"><div class="rounded-t-lg" style="height:${38+((z*(i+3)*17)%58)}%;background:${i==6?'var(--gold)':'var(--teal)'};opacity:.9;animation:gh 1s ${i*80}ms both"></div><p class="text-[10px] mut mt-1">${d}</p></div>`).join('')}</div></div></div>
+<h3 class="serif text-2xl font-bold mt-12 mb-4 a">Quick actions</h3><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${qa.map(x=>`<button class="card hv a p-4 text-left font-bold text-sm" onclick="toast('${x.slice(3)} ✔');log('${x.slice(3)} · ${n(P)}')">${x}</button>`).join('')}</div>
+<h3 class="serif text-2xl font-bold mt-12 mb-4 a">Team notes</h3><div class="space-y-3">${nt.map(r=>{const[a,b]=r.split('|');return`<div class="row card a p-4 flex items-center gap-3"><div class="flex-1"><b class="text-sm">${a}</b></div><span class="tag">${b}</span><button class="btn s" onclick="done(this,'Noted','${a}')">Done</button></div>`}).join('')}</div>
+<div class="rounded-3xl p-6 mt-10 mb-10 a" style="background:linear-gradient(135deg,#d3f1ea,#fdeec9)"><b>💡 Pro tip</b><p class="text-sm mt-1">${tip}</p></div>`}
+const n=P=>P.n;
+function side(){$('#side').innerHTML=D[PN].p.map((p,i)=>`<button class="si ${i==PI?'on':''} a" style="animation-delay:${i*35}ms" onclick="PI=${i};side();render();$('#side').classList.remove('open')"><span>${p[1]}</span>${p[0]}</button>`).join('')}
+function pick(k){PN=k;PI=0;$('#sel').value=k;side();render();toast('Switched to '+D[k].n+' panel')}
+setInterval(()=>{const s=D[PN].p[PI][2].sp;if(!$('#app').hidden&&s&&s[0]=='q'&&S.reqs.some(r=>'q:'+r.team==s))render()},1000);
+
+/* ---------- landing + launch ---------- */
+$('#sel').innerHTML=Object.keys(D).map(k=>`<option value="${k}">${D[k].i} ${D[k].n} panel</option>`).join('');
+$('#pc').innerHTML=Object.keys(D).map((k,i)=>`<button class="card hv p-5 text-left a" style="animation-delay:${i*70}ms" onclick="launch('${k}')"><div class="text-3xl">${D[k].i}</div><b class="block mt-2">${D[k].n}</b><p class="text-xs mut">${D[k].p.length} features →</p></button>`).join('');
+for(let i=0;i<12;i++)$('#wins').insertAdjacentHTML('beforeend',`<div class="win" style="animation-delay:${(Math.random()*4).toFixed(1)}s"></div>`);
+function launch(k){const b=$('#boot'),st=['Booting Serai OS…','Syncing 12 rooms…','Connecting staff tablets…','Loading '+D[k].n+' panel…'];b.style.transform='none';$('#bp').style.width='0';setTimeout(()=>$('#bp').style.width='100%',50);st.forEach((t,i)=>setTimeout(()=>$('#bt').textContent=t,i*600));
+ setTimeout(()=>{$('#land').hidden=true;$('#app').hidden=false;scrollTo(0,0);pick(k);b.style.transform='translateY(-100%)';setTimeout(()=>b.style.transform='translateY(100%)',900)},2500)}
+$('#hw').innerHTML=[['01','Guest books','Direct and OTA bookings sync instantly'],['02','Digital check-in','ID scan and WhatsApp key in 30 seconds'],['03','Tap and order','NFC card opens room services in one tap'],['04','Pay and review','UPI, GST bill and a 5-star review']].map((x,i)=>`<div class="card hv p-6 rv" style="transition-delay:${i*90}ms"><b class="serif text-4xl" style="color:var(--gold)">${x[0]}</b><b class="block mt-2">${x[1]}</b><p class="text-sm mut mt-1">${x[2]}</p></div>`).join('');
+$('#ft').innerHTML=[['📲','WhatsApp Digital Key'],['🪪','ID Scan and Form C'],['📶','1-Tap Wi-Fi'],['❄️','Smart AC Control'],['🍽️','In-room Menu'],['🧹','Housekeeping Tracker'],['⏱️','SLA Timers'],['🔔','Instant Staff Alerts'],['📊','Live Revenue'],['🛏️','Room Status Board'],['🧾','Auto GST Invoice'],['💳','UPI Express Pay'],['⭐','Auto Google Review'],['📵','Missed-call Killer'],['🌐','Channel Manager'],['🎁','Loyalty Points']].map((x,i)=>`<div class="card hv p-5 rv" style="transition-delay:${(i%4)*70}ms"><div class="text-3xl">${x[0]}</div><b class="block mt-2 text-sm">${x[1]}</b></div>`).join('');
+$('#pr').innerHTML=[['Starter','₹4,999','Up to 20 rooms · 3 panels',0],['Pro','₹9,999','Up to 60 rooms · all 7 panels',1],['Enterprise','Custom','Multi-property · priority support',0]].map((x,i)=>`<div class="card hv p-7 rv" style="transition-delay:${i*90}ms;${x[3]?'border:2px solid var(--gold)':''}">${x[3]?'<span class="pill">Most popular</span>':''}<b class="block text-lg mt-2">${x[0]}</b><p class="serif text-4xl my-2">${x[1]}<span class="text-sm mut">${x[1]=='Custom'?'':' /mo'}</span></p><p class="text-sm mut mb-5">${x[2]}</p><button class="btn ${x[3]?'g':'o'} w-full" onclick="launch('owner')">View demo</button></div>`).join('');
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
+</script>
+</body>
+</html>
