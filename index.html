@@ -395,49 +395,26 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
 })();
 </script>
 \n
-<!-- serai-os-card-polish-v1 -->
+<!-- serai-os-card-polish-v3 -->
 <style>
-/* Serai OS — premium card motion and glow */
-#app .card,#app .sa-card,#app .sa-chart{
-  position:relative;isolation:isolate;
-  border:1px solid rgba(15,118,110,.13)!important;
-  box-shadow:0 5px 18px rgba(20,65,57,.055),0 1px 3px rgba(20,65,57,.04);
-  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease,background-color .32s ease;
-  animation:seraiCardArrive .55s cubic-bezier(.2,.75,.25,1) both;
-}
-#app .card::before,#app .sa-card::before,#app .sa-chart::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
-  background:radial-gradient(circle at 100% 0%,rgba(38,190,160,.13),transparent 34%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 68%);
-  background-size:auto,220% 100%;background-position:top right,-160% 0;
-  border-radius:inherit;animation:seraiCardShimmer 7s ease-in-out infinite;
-}
-#app .card::after,#app .sa-card::after,#app .sa-chart::after{
-  content:"✧";position:absolute;top:12px;right:15px;z-index:2;
-  color:#0f9f8c;font-size:19px;line-height:1;font-weight:700;
-  text-shadow:0 0 5px rgba(20,184,166,.55),0 0 13px rgba(20,184,166,.42),0 0 24px rgba(20,184,166,.2);
-  pointer-events:none;transform-origin:center;animation:seraiSparkle 2.8s ease-in-out infinite;
-}
-#app .card:hover,#app .sa-card:hover,#app .sa-chart:hover{
-  transform:translateY(-4px);
-  border-color:rgba(15,157,139,.34)!important;
-  box-shadow:0 13px 30px rgba(20,85,73,.12),0 0 0 3px rgba(20,184,166,.045),0 0 22px rgba(20,184,166,.08);
-}
+#app .card,#app .sa-card,#app .sa-chart{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(15,118,110,.14)!important;box-shadow:0 5px 18px rgba(20,65,57,.055),0 1px 3px rgba(20,65,57,.04);transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease;animation:seraiCardArrive .5s cubic-bezier(.2,.75,.25,1) both}
+#app .card::before,#app .sa-card::before,#app .sa-chart::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.2) 48%,transparent 68%);background-size:220% 100%;background-position:-160% 0;animation:seraiCardShimmer 8s ease-in-out infinite}
+#app .card .serai-card-icon,#app .sa-card .serai-card-icon,#app .sa-chart .serai-card-icon{position:absolute;top:12px;right:13px;width:35px;height:35px;z-index:3;display:grid;place-items:center;border-radius:12px;color:#087f73;background:linear-gradient(145deg,rgba(226,250,244,.96),rgba(240,249,246,.72));border:1px solid rgba(13,148,136,.17);box-shadow:0 4px 12px rgba(13,148,136,.12),inset 0 1px 0 rgba(255,255,255,.9);font-size:17px;font-weight:700;line-height:1;pointer-events:none;animation:seraiIconFloat 3.6s ease-in-out infinite}
+#app .card .serai-card-glow,#app .sa-card .serai-card-glow,#app .sa-chart .serai-card-glow{position:absolute;right:-29px;bottom:-36px;width:118px;height:105px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(20,184,166,.22) 0%,rgba(20,184,166,.09) 38%,transparent 72%);filter:blur(7px);opacity:.9;transition:transform .45s ease,opacity .45s ease}
+#app .card:hover,#app .sa-card:hover,#app .sa-chart:hover{transform:translateY(-4px);border-color:rgba(15,157,139,.34)!important;box-shadow:0 13px 30px rgba(20,85,73,.12),0 0 0 3px rgba(20,184,166,.045),0 0 22px rgba(20,184,166,.08)}
+#app .card:hover .serai-card-glow,#app .sa-card:hover .serai-card-glow,#app .sa-chart:hover .serai-card-glow{transform:scale(1.45);opacity:1}
+#app .card:hover .serai-card-icon,#app .sa-card:hover .serai-card-icon,#app .sa-chart:hover .serai-card-icon{box-shadow:0 5px 18px rgba(13,148,136,.22),0 0 15px rgba(20,184,166,.2)}
 #app .card:active,#app .sa-card:active{transform:translateY(-1px) scale(.995)}
-#app .card button,#app .card input,#app .card select,#app .card textarea{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-#app .card button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(15,118,110,.12)}
-#app .card button:active{transform:scale(.97)}
-#app .card .bar,#app .sa-fill{filter:drop-shadow(0 0 5px rgba(15,157,139,.25));transition:height .8s cubic-bezier(.2,.8,.2,1),width .8s ease,filter .3s ease}
-@keyframes seraiSparkle{0%,100%{opacity:.58;transform:scale(.82) rotate(-12deg);filter:brightness(.9)}50%{opacity:1;transform:scale(1.2) rotate(14deg);filter:brightness(1.35)}}
-@keyframes seraiCardShimmer{0%,72%,100%{background-position:top right,-160% 0}88%{background-position:top right,160% 0}}
-@keyframes seraiCardArrive{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){
- #app .card,#app .sa-card,#app .sa-chart,#app .card::before,#app .sa-card::before,#app .sa-chart::before,#app .card::after,#app .sa-card::after,#app .sa-chart::after{animation:none!important;transition:none!important}
-}
+#app .card button{transition:transform .22s ease,box-shadow .22s ease}#app .card button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(15,118,110,.12)}#app .card button:active{transform:scale(.97)}
+#app .card .bar,#app .sa-fill{filter:drop-shadow(0 0 5px rgba(15,157,139,.25));transition:height .8s cubic-bezier(.2,.8,.2,1),width .8s ease}
+@keyframes seraiCardShimmer{0%,76%,100%{background-position:-160% 0}90%{background-position:160% 0}}
+@keyframes seraiCardArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes seraiIconFloat{0%,100%{transform:translateY(0) rotate(0);filter:brightness(1)}50%{transform:translateY(-2px) rotate(3deg);filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){#app .card,#app .sa-card,#app .sa-chart,#app .serai-card-icon,#app .card::before,#app .sa-card::before,#app .sa-chart::before{animation:none!important;transition:none!important}}
 </style>
 <script>
-(()=>{const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(!el.dataset.seraiPolished){el.dataset.seraiPolished='1';el.style.animationDelay=Math.min(i%8,7)*35+'ms'}})};
-apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
-})();
+(()=>{const iconFor=el=>{const t=(el.innerText||'').toLowerCase();if(/revenue|sales|income|earning|adr|revpar|₹|payment|folio/.test(t))return '₹';if(/occupancy|occupied|availability/.test(t))return '▦';if(/reservation|booking|arrival|departure|check.?in|check.?out/.test(t))return '▣';if(/guest|customer|profile|member/.test(t))return '♙';if(/room|housekeeping|cleaning|maintenance/.test(t))return '⌂';if(/request|task|ticket|service/.test(t))return '✳';if(/report|analytics|performance|trend|chart|conversion/.test(t))return '⌁';if(/staff|team|employee|shift/.test(t))return '♧';if(/menu|food|kitchen|order|dish/.test(t))return '♨';if(/review|rating|feedback/.test(t))return '☆';if(/setting|configuration|integrat/.test(t))return '⚙';if(/source|channel|ota/.test(t))return '⇄';if(/live feed|activity|recent/.test(t))return '◷';if(/night audit|audit/.test(t))return '◉';if(/inventory|stock|item/.test(t))return '▤';return '✦'};
+const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(el.dataset.seraiPolishedV3)return;el.dataset.seraiPolishedV3='1';const icon=document.createElement('span');icon.className='serai-card-icon';icon.setAttribute('aria-hidden','true');icon.textContent=iconFor(el);const glow=document.createElement('span');glow.className='serai-card-glow';glow.setAttribute('aria-hidden','true');el.append(icon,glow);el.style.animationDelay=Math.min(i%8,7)*32+'ms'});apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
 </script>
 
 </body>
