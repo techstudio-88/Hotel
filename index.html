@@ -414,7 +414,7 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
 </style>
 <script>
 (()=>{const iconFor=el=>{const t=(el.innerText||'').toLowerCase();if(/revenue|sales|income|earning|adr|revpar|₹|payment|folio/.test(t))return '₹';if(/occupancy|occupied|availability/.test(t))return '▦';if(/reservation|booking|arrival|departure|check.?in|check.?out/.test(t))return '▣';if(/guest|customer|profile|member/.test(t))return '♙';if(/room|housekeeping|cleaning|maintenance/.test(t))return '⌂';if(/request|task|ticket|service/.test(t))return '✳';if(/report|analytics|performance|trend|chart|conversion/.test(t))return '⌁';if(/staff|team|employee|shift/.test(t))return '♧';if(/menu|food|kitchen|order|dish/.test(t))return '♨';if(/review|rating|feedback/.test(t))return '☆';if(/setting|configuration|integrat/.test(t))return '⚙';if(/source|channel|ota/.test(t))return '⇄';if(/live feed|activity|recent/.test(t))return '◷';if(/night audit|audit/.test(t))return '◉';if(/inventory|stock|item/.test(t))return '▤';return '✦'};
-const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(el.dataset.seraiPolishedV3)return;el.dataset.seraiPolishedV3='1';const icon=document.createElement('span');icon.className='serai-card-icon';icon.setAttribute('aria-hidden','true');icon.textContent=iconFor(el);const glow=document.createElement('span');glow.className='serai-card-glow';glow.setAttribute('aria-hidden','true');el.append(icon,glow);el.style.animationDelay=Math.min(i%8,7)*32+'ms'});apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
+const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(el.dataset.seraiPolishedV4)return;el.dataset.seraiPolishedV4='1';const glow=document.createElement('span');glow.className='serai-card-glow';glow.setAttribute('aria-hidden','true');el.append(glow);const box=el.getBoundingClientRect();const corner={left:box.right-58,right:box.right-8,top:box.top+8,bottom:box.top+58};let occupied=false;const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const node=walker.currentNode;if(!node.nodeValue.trim())continue;const range=document.createRange();range.selectNodeContents(node);for(const rect of range.getClientRects()){if(rect.right>corner.left&&rect.left<corner.right&&rect.bottom>corner.top&&rect.top<corner.bottom){occupied=true;break}}if(occupied)break}if(!occupied){const icon=document.createElement('span');icon.className='serai-card-icon';icon.setAttribute('aria-hidden','true');icon.textContent=iconFor(el);el.append(icon)}el.style.animationDelay=Math.min(i%8,7)*32+'ms'});apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 </script>
 
 
@@ -434,3 +434,8 @@ const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-cha
 
 </body>
 </html>
+<style id="serai-os-card-corner-v5">
+/* Keep the lower-right ambient light even when a card has no icon. */
+#app .card .serai-card-glow,#app .sa-card .serai-card-glow,#app .sa-chart .serai-card-glow{pointer-events:none!important}
+#app .card .serai-card-icon,#app .sa-card .serai-card-icon,#app .sa-chart .serai-card-icon{pointer-events:none!important}
+</style>
