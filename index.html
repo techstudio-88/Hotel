@@ -394,5 +394,51 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
  window.render=function(){original();if(PN==='owner'&&[0,1,10].includes(PI)){const m=document.querySelector('#main');if(m)m.insertAdjacentHTML('beforeend',panel())}};
 })();
 </script>
-\n</body>
+\n
+<!-- serai-os-card-polish-v1 -->
+<style>
+/* Serai OS — premium card motion and glow */
+#app .card,#app .sa-card,#app .sa-chart{
+  position:relative;isolation:isolate;
+  border:1px solid rgba(15,118,110,.13)!important;
+  box-shadow:0 5px 18px rgba(20,65,57,.055),0 1px 3px rgba(20,65,57,.04);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease,background-color .32s ease;
+  animation:seraiCardArrive .55s cubic-bezier(.2,.75,.25,1) both;
+}
+#app .card::before,#app .sa-card::before,#app .sa-chart::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+  background:radial-gradient(circle at 100% 0%,rgba(38,190,160,.13),transparent 34%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 68%);
+  background-size:auto,220% 100%;background-position:top right,-160% 0;
+  border-radius:inherit;animation:seraiCardShimmer 7s ease-in-out infinite;
+}
+#app .card::after,#app .sa-card::after,#app .sa-chart::after{
+  content:"✧";position:absolute;top:12px;right:15px;z-index:2;
+  color:#0f9f8c;font-size:19px;line-height:1;font-weight:700;
+  text-shadow:0 0 5px rgba(20,184,166,.55),0 0 13px rgba(20,184,166,.42),0 0 24px rgba(20,184,166,.2);
+  pointer-events:none;transform-origin:center;animation:seraiSparkle 2.8s ease-in-out infinite;
+}
+#app .card:hover,#app .sa-card:hover,#app .sa-chart:hover{
+  transform:translateY(-4px);
+  border-color:rgba(15,157,139,.34)!important;
+  box-shadow:0 13px 30px rgba(20,85,73,.12),0 0 0 3px rgba(20,184,166,.045),0 0 22px rgba(20,184,166,.08);
+}
+#app .card:active,#app .sa-card:active{transform:translateY(-1px) scale(.995)}
+#app .card button,#app .card input,#app .card select,#app .card textarea{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#app .card button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(15,118,110,.12)}
+#app .card button:active{transform:scale(.97)}
+#app .card .bar,#app .sa-fill{filter:drop-shadow(0 0 5px rgba(15,157,139,.25));transition:height .8s cubic-bezier(.2,.8,.2,1),width .8s ease,filter .3s ease}
+@keyframes seraiSparkle{0%,100%{opacity:.58;transform:scale(.82) rotate(-12deg);filter:brightness(.9)}50%{opacity:1;transform:scale(1.2) rotate(14deg);filter:brightness(1.35)}}
+@keyframes seraiCardShimmer{0%,72%,100%{background-position:top right,-160% 0}88%{background-position:top right,160% 0}}
+@keyframes seraiCardArrive{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #app .card,#app .sa-card,#app .sa-chart,#app .card::before,#app .sa-card::before,#app .sa-chart::before,#app .card::after,#app .sa-card::after,#app .sa-chart::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>
+(()=>{const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(!el.dataset.seraiPolished){el.dataset.seraiPolished='1';el.style.animationDelay=Math.min(i%8,7)*35+'ms'}})};
+apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+})();
+</script>
+
+</body>
 </html>
