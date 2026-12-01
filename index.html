@@ -96,9 +96,9 @@ input{background:var(--bg);border:1px solid var(--line);border-radius:12px;paddi
   <div id="pr" class="grid md:grid-cols-3 gap-4 mb-20"></div>
   <h2 class="serif text-3xl font-bold mb-6 rv">Questions</h2>
   <div class="space-y-3 mb-20 max-w-3xl">
-    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Do guests need to install an app?</summary><p class="text-sm mut mt-2">No. Everything works through WhatsApp and the NFC card, so there is nothing to download.</p></details>
-    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">How long does setup take?</summary><p class="text-sm mut mt-2">Most hotels go live in 48 hours, including NFC cards for every room.</p></details>
-    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Does it handle GST and UPI?</summary><p class="text-sm mut mt-2">Yes. GST invoices are generated automatically and sent on WhatsApp after UPI payment.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Do guests need to install an app?</summary><p class="text-sm mut mt-2">No app is required for this browser demo. WhatsApp and NFC integrations are represented as previews.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">How long does setup take?</summary><p class="text-sm mut mt-2">Implementation time depends on integrations, property setup and staff training.</p></details>
+    <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Does it handle GST and UPI?</summary><p class="text-sm mut mt-2">The demo previews GST billing and UPI checkout. Live tax and payment integrations require configuration.</p></details>
     <details class="card p-5 rv"><summary class="font-bold cursor-pointer">Can I manage multiple properties?</summary><p class="text-sm mut mt-2">Yes. The owner panel supports branches with one combined dashboard.</p></details>
   </div>
   <div class="rounded-3xl p-10 text-center mb-16 rv" style="background:linear-gradient(135deg,#d3f1ea,#fdeec9)"><h2 class="serif text-4xl font-bold">See the whole hotel in action</h2><p class="mut mt-2 mb-6">Seven panels, 54 features, one tap away.</p><button class="btn g" onclick="launch('owner')">View full demo →</button></div>
@@ -203,7 +203,7 @@ function cy(i){const r=S.rooms[i];r.s=KS[(KS.indexOf(r.s)+1)%5];log('Room '+r.n+
 function acc(id){S.reqs.find(r=>r.id==id).go=true;render()}
 function fin(id){const r=S.reqs.find(x=>x.id==id);S.reqs=S.reqs.filter(x=>x.id!=id);toast('Delivered ✔ Room '+r.room);log(r.item+' delivered · Room '+r.room);render()}
 function pay(){if(S.paid)return;S.paid=true;toast('UPI payment received · GST bill on WhatsApp 🧾');log('Express check-out · Room 304 paid');render()}
-function star(n){$$('.star').forEach((s,i)=>s.classList.toggle('on',i<n));$('#rt').textContent=n==5?'★ Google review posted: "Best smart hotel experience ever!"':'Thanks! Feedback sent to manager.';if(n==5)toast('5-star Google review posted ⭐')}
+function star(n){$$('.star').forEach((s,i)=>s.classList.toggle('on',i<n));$('#rt').textContent=n==5?'★ Demo feedback recorded locally; nothing is published to Google.':'Thanks! Feedback sent to manager.';if(n==5)toast('5-star Google review posted ⭐')}
 function unlock(){$('#dr').classList.add('open');$('#ub').disabled=true;toast('Door unlocked · welcome Rohan 🎉')}
 let T=22;function ac(d){T=Math.max(16,Math.min(28,T+d));$('#act').textContent=T+'°'}
 
@@ -256,5 +256,117 @@ $('#pr').innerHTML=[['Starter','₹4,999','Up to 20 rooms · 3 panels',0],['Pro'
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
 </script>
+
+<style>
+/* Serai OS customer-demo upgrade */
+.demo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fff4d8;color:#76510d;border:1px solid #efd89f;font-size:10px;font-weight:800;letter-spacing:.08em}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:#d99a2b;box-shadow:0 0 0 4px #d99a2b22}
+.demo-toolbar{display:flex;align-items:center;gap:7px}
+.demo-modal-backdrop{position:fixed;inset:0;z-index:90;background:#06101899;backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}
+.demo-modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 28px 80px #06101855}
+.demo-modal input,.demo-modal select,.demo-modal textarea{margin-top:5px}
+.demo-field{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:12px}
+.demo-kbd{font-size:10px;border:1px solid var(--line);border-radius:6px;padding:2px 5px;color:var(--mut)}
+.demo-table{width:100%;border-collapse:collapse;font-size:13px}.demo-table th,.demo-table td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.demo-table th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.demo-status{font-size:10px;font-weight:800;border-radius:99px;padding:4px 8px;background:#e8f5ef;color:#18745f}
+.demo-status.pending{background:#fff2d9;color:#94620d}.demo-status.cancelled{background:#fce8e8;color:#a43c3c}
+.demo-search{width:min(600px,100%);border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+@media(max-width:640px){.demo-toolbar .optional{display:none}.demo-modal{padding:17px}.demo-table-wrap{overflow:auto}}
+@media print{#side,header,.demo-toolbar,#toasts,.demo-modal-backdrop{display:none!important}#app{display:block!important}#main{max-width:none!important}}
+</style>
+<div id="demo-modal-root"></div>
+<script>
+/* Browser-only demo data layer: no database, no external service calls. */
+(function(){
+  const DEMO_KEY='serai-os-demo-v2';
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const initialBookings=[
+    {id:'SR-1042',guest:'Rohan Sharma',room:304,type:'Luxury Suite',arrival:todayISO(),departure:datePlus(2),guests:2,source:'Direct',amount:17000,status:'Checked in',paid:false},
+    {id:'SR-1043',guest:'Anita Desai',room:212,type:'Deluxe',arrival:todayISO(),departure:datePlus(3),guests:2,source:'MakeMyTrip',amount:21600,status:'Confirmed',paid:false},
+    {id:'SR-1044',guest:'Karan Mehta',room:105,type:'Standard',arrival:todayISO(),departure:datePlus(1),guests:1,source:'Walk-in',amount:4200,status:'Confirmed',paid:true},
+    {id:'SR-1045',guest:'Meera Kapoor',room:308,type:'Deluxe',arrival:datePlus(1),departure:datePlus(4),guests:2,source:'Booking.com',amount:18900,status:'Confirmed',paid:false}
+  ];
+  function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function datePlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function hydrate(){
+    try{
+      const x=JSON.parse(localStorage.getItem(DEMO_KEY)||'null');
+      if(x){Object.assign(S,x);if(!Array.isArray(S.bookings))S.bookings=clone(initialBookings);if(!Array.isArray(S.audit))S.audit=[];}
+    }catch(e){}
+    if(!Array.isArray(S.bookings))S.bookings=clone(initialBookings);
+    if(!Array.isArray(S.audit))S.audit=[];
+    if(typeof S.outstanding!=='number')S.outstanding=0;
+  }
+  function persist(){
+    try{localStorage.setItem(DEMO_KEY,JSON.stringify({
+      rev:S.rev,reqs:S.reqs,log:S.log,folio:S.folio,rooms:S.rooms,paid:S.paid,
+      bookings:S.bookings,audit:S.audit,outstanding:S.outstanding
+    }));}catch(e){}
+  }
+  hydrate();
+  const oldLog=log;
+  log=function(m){oldLog(m);S.audit.unshift({time:now(),message:m});S.audit=S.audit.slice(0,40);persist()};
+  const oldAsk=ask;
+  ask=function(team,item,price,room=304){
+    S.reqs.push({id:Date.now()+Math.random(),team,item,room,t0:Date.now(),go:false});
+    if(price){S.folio.push([item,price]);S.outstanding+=price}
+    toast(item+' → '+TN[team]+' notified · Demo');log('Room '+room+' · '+item+' → '+TN[team]);persist();
+  };
+  const oldRender=render;
+  render=function(){oldRender();persist()};
+  const oldPay=pay;
+  pay=function(){
+    if(S.paid)return;
+    const subtotal=S.folio.reduce((a,f)=>a+Number(f[1]||0),0);
+    S.rev+=subtotal;S.outstanding=0;S.paid=true;
+    toast('Demo payment recorded · no money was charged');log('Demo folio marked paid · Room 304');render();
+  };
+  const oldUnlock=unlock;
+  unlock=function(){if($('#dr'))$('#dr').classList.add('open');if($('#ub'))$('#ub').disabled=true;toast('Demo door animation · no physical lock connected');log('Digital key preview opened')};
+  const oldStar=star;
+  star=function(n){$$('.star').forEach((x,i)=>x.classList.toggle('on',i<n));const r=$('#rt');if(r)r.textContent='Demo feedback recorded · not published externally';toast('Demo feedback saved locally');log('Guest submitted '+n+'-star demo feedback')};
+  function audit(m){log(m);persist()}
+  function addBooking(data){
+    const b={id:'SR-'+(1046+S.bookings.length),...data,status:'Confirmed',paid:false};
+    S.bookings.unshift(b);audit('New reservation '+b.id+' · '+b.guest+' · Room '+b.room);
+    toast('Reservation created · '+b.id);render();return b;
+  }
+  function statusClass(s){return s==='Cancelled'?'cancelled':s==='Confirmed'?'pending':''}
+  function bookingRows(){
+    return S.bookings.map(b=>`<tr><td><b>${b.id}</b></td><td>${escapeHtml(b.guest)}<div class="text-xs mut">${escapeHtml(b.source)}</div></td><td>${b.room}<div class="text-xs mut">${escapeHtml(b.type)}</div></td><td>${b.arrival}<div class="text-xs mut">to ${b.departure}</div></td><td>${fmt(b.amount)}</td><td><span class="demo-status ${statusClass(b.status)}">${b.status}</span></td><td><div class="flex gap-1">${b.status==='Confirmed'?`<button class="btn s" onclick="demoCheckIn('${b.id}')">Check in</button>`:''}${b.status==='Checked in'?`<button class="btn s g" onclick="demoCheckOut('${b.id}')">Check out</button>`:''}<button class="btn s o" onclick="demoCancel('${b.id}')">⋯</button></div></td></tr>`).join('');
+  }
+  function escapeHtml(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  SPX.reservations=()=>`<div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><b>Reservation book</b><p class="text-xs mut">Sample bookings · changes stay in this browser</p></div><button class="btn g" onclick="demoOpenBooking()">＋ New reservation</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"><div class="card p-3"><p class="text-xs mut">Total bookings</p><b class="serif text-2xl">${S.bookings.length}</b></div><div class="card p-3"><p class="text-xs mut">Confirmed</p><b class="serif text-2xl">${S.bookings.filter(b=>b.status==='Confirmed').length}</b></div><div class="card p-3"><p class="text-xs mut">In-house</p><b class="serif text-2xl">${S.bookings.filter(b=>b.status==='Checked in').length}</b></div><div class="card p-3"><p class="text-xs mut">Cancelled</p><b class="serif text-2xl">${S.bookings.filter(b=>b.status==='Cancelled').length}</b></div></div><div class="card demo-table-wrap p-2 overflow-auto"><table class="demo-table"><thead><tr><th>Booking</th><th>Guest</th><th>Room</th><th>Stay</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead><tbody>${bookingRows()}</tbody></table></div><p class="text-xs mut mt-3">Use Check in / Check out to see the room board and operational tasks update.</p>`;
+  SPX.audit=()=>`<div class="card p-5"><div class="flex justify-between items-center mb-4"><div><b>Night audit & activity trail</b><p class="text-xs mut">Illustrative shift close and activity history</p></div><button class="btn s g" onclick="demoNightAudit()">Run night audit</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"><div><p class="text-xs mut">Room revenue</p><b class="serif text-xl">${fmt(S.rev)}</b></div><div><p class="text-xs mut">Open folio</p><b class="serif text-xl">${fmt(S.outstanding)}</b></div><div><p class="text-xs mut">In-house</p><b class="serif text-xl">${S.bookings.filter(b=>b.status==='Checked in').length}</b></div><div><p class="text-xs mut">Open requests</p><b class="serif text-xl">${S.reqs.length}</b></div></div><div class="space-y-3">${(S.audit.length?S.audit:S.log.map(message=>({time:'Demo',message}))).map(x=>`<div class="flex gap-3 text-sm border-b pb-2" style="border-color:var(--line)"><span class="text-xs mut shrink-0">${x.time}</span><span>${escapeHtml(x.message)}</span></div>`).join('')}</div></div>`;
+  SPX.crm=()=>`<div class="grid sm:grid-cols-3 gap-3 mb-4"><div class="card p-4"><p class="text-xs mut">Guest profiles</p><b class="serif text-3xl">${new Set(S.bookings.map(b=>b.guest)).size}</b></div><div class="card p-4"><p class="text-xs mut">Repeat / VIP sample</p><b class="serif text-3xl">08</b></div><div class="card p-4"><p class="text-xs mut">Guest feedback</p><b class="serif text-3xl">4.8★</b></div></div><div class="card p-4"><b>Guest directory</b><div class="mt-3 space-y-2">${S.bookings.map(b=>`<div class="flex items-center gap-3 border-b pb-2" style="border-color:var(--line)"><div class="w-9 h-9 rounded-full grid place-items-center font-bold" style="background:var(--line)">${escapeHtml(b.guest[0])}</div><div class="flex-1"><b class="text-sm">${escapeHtml(b.guest)}</b><p class="text-xs mut">${b.id} · ${b.source}</p></div><span class="tag">${b.status}</span></div>`).join('')}</div></div>`;
+  SPX.assistant=()=>`<div class="card p-5 max-w-2xl"><span class="pill">Demo assistant · sample data</span><h3 class="serif text-2xl mt-3">Ask your hotel operations assistant</h3><p class="text-sm mut mt-1 mb-4">Explore sample operational insights. This is a local scripted preview, not a connected AI service.</p><div class="grid sm:grid-cols-2 gap-2">${['How many rooms are occupied?','Show today’s reservations','What needs attention?','Summarise today’s revenue'].map(q=>`<button class="btn o text-left" onclick="demoAsk('${q.replace(/'/g,"\\'")}')">${q} ↗</button>`).join('')}</div><div id="demo-answer" class="mt-4 p-4 rounded-xl text-sm" style="background:var(--bg)">Choose a question to see a sample answer.</div></div>`;
+  D.owner.p.push(['Reservations','📅',{sp:'reservations'}],['Guest CRM','🪪',{sp:'crm'}],['Night Audit','🌙',{sp:'audit'}],['AI Assistant','✦',{sp:'assistant'}]);
+  D.reception.p.push(['Reservation Book','📅',{sp:'reservations'}]);
+  window.demoOpenBooking=function(){
+    $('#demo-modal-root').innerHTML=`<div class="demo-modal-backdrop" onclick="if(event.target===this)demoCloseModal()"><div class="demo-modal"><div class="flex justify-between items-center mb-4"><div><span class="pill">Demo workflow</span><h3 class="serif text-2xl mt-2">Create reservation</h3></div><button class="btn o s" onclick="demoCloseModal()">✕</button></div><form id="demo-booking-form"><label class="demo-field">Guest full name<input name="guest" required placeholder="e.g. Aanya Mehta"></label><div class="grid grid-cols-2 gap-3"><label class="demo-field">Room number<input name="room" type="number" min="101" max="412" value="311" required></label><label class="demo-field">Room type<select name="type"><option>Standard</option><option>Deluxe</option><option>Luxury Suite</option><option>Executive Suite</option></select></label><label class="demo-field">Arrival<input name="arrival" type="date" value="${todayISO()}" required></label><label class="demo-field">Departure<input name="departure" type="date" value="${datePlus(2)}" required></label><label class="demo-field">Guests<input name="guests" type="number" min="1" max="8" value="2"></label><label class="demo-field">Booking source<select name="source"><option>Direct</option><option>Walk-in</option><option>MakeMyTrip</option><option>Booking.com</option><option>Travel agent</option></select></label><label class="demo-field col-span-2">Booking amount (₹)<input name="amount" type="number" min="0" value="12000" required></label></div><div class="flex gap-2 justify-end mt-3"><button type="button" class="btn o" onclick="demoCloseModal()">Cancel</button><button class="btn g" type="submit">Create reservation</button></div></form></div></div>`;
+    $('#demo-booking-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),d=Object.fromEntries(f.entries());d.room=Number(d.room);d.guests=Number(d.guests);d.amount=Number(d.amount);if(d.departure<=d.arrival){toast('Departure must be after arrival');return}if(S.bookings.some(b=>b.room===d.room&&b.status!=='Cancelled'&&d.arrival<b.departure&&d.departure>b.arrival)){toast('Room is already reserved for those dates');return}addBooking(d);demoCloseModal()});
+  };
+  window.demoCloseModal=()=>{$('#demo-modal-root').innerHTML=''};
+  window.demoCheckIn=function(id){const b=S.bookings.find(x=>x.id===id);if(!b)return;b.status='Checked in';const r=S.rooms.find(x=>x.n===b.room);if(r)r.s='in';S.folio.push([b.guest+' · Room '+b.room,b.amount]);S.outstanding+=b.amount;S.paid=false;audit('Guest checked in · '+b.guest+' · Room '+b.room);toast('Check-in complete · Room '+b.room);render()};
+  window.demoCheckOut=function(id){const b=S.bookings.find(x=>x.id===id);if(!b)return;b.status='Checked out';const r=S.rooms.find(x=>x.n===b.room);if(r)r.s='cl';S.reqs.push({id:Date.now()+Math.random(),team:'hk',item:'Checkout cleaning',room:b.room,t0:Date.now(),go:false});audit('Guest checked out · Room '+b.room+' · Housekeeping task created');toast('Checked out · cleaning task created');render()};
+  window.demoCancel=function(id){const b=S.bookings.find(x=>x.id===id);if(!b)return;if(!confirm('Cancel this sample reservation?'))return;b.status='Cancelled';audit('Reservation cancelled · '+id);render()};
+  window.demoNightAudit=function(){const inhouse=S.bookings.filter(b=>b.status==='Checked in').length;toast('Demo night audit completed');audit('Night audit complete · '+inhouse+' in-house guests · '+S.reqs.length+' open requests');render()};
+  window.demoAsk=function(q){let a='';if(q.includes('occupied'))a=`${S.rooms.filter(r=>r.s==='in'||r.s==='vip').length} rooms are currently occupied in this 12-room demo.`;else if(q.includes('reservations'))a=`There are ${S.bookings.length} sample reservations: ${S.bookings.filter(b=>b.status==='Confirmed').length} confirmed, ${S.bookings.filter(b=>b.status==='Checked in').length} checked in.`;else if(q.includes('attention'))a=`${S.reqs.length} service requests are open. ${S.rooms.filter(r=>r.s==='ooo').length} rooms are marked maintenance. Check low-stock inventory and pending arrivals.`;else a=`Recorded demo revenue is ${fmt(S.rev)}. Outstanding demo folios total ${fmt(S.outstanding)}.`;$('#demo-answer').textContent=a;};
+  window.demoReset=function(){if(!confirm('Reset all Serai OS demo changes in this browser?'))return;try{localStorage.removeItem(DEMO_KEY)}catch(e){}location.reload()};
+  window.demoSearch=function(){const q=prompt('Search rooms, guests, bookings or panels');if(!q)return;const x=q.toLowerCase();const b=S.bookings.find(b=>(b.guest+' '+b.id+' '+b.room).toLowerCase().includes(x));if(b){pick('reception');PI=D.reception.p.findIndex(p=>p[2].sp==='reservations');side();render();toast('Found '+b.guest+' · '+b.id);return}const room=S.rooms.find(r=>String(r.n).includes(x));if(room){pick('owner');PI=D.owner.p.findIndex(p=>p[2].sp==='rooms');side();render();toast('Room '+room.n+' found');return}const panel=Object.keys(D).find(k=>D[k].n.toLowerCase().includes(x));if(panel){pick(panel);return}toast('No matching demo record found')};
+  // Add owner/reception entry points and clear simulated third-party claims.
+  const top=$('header .px-3.py-2\\.5');
+  if(top){const tools=document.createElement('div');tools.className='demo-toolbar';tools.innerHTML='<span class="demo-chip optional"><span class="demo-dot"></span>DEMO MODE</span><button class="btn o s optional" onclick="demoSearch()">⌕ Search</button><button class="btn o s" onclick="demoReset()">↺ Reset</button>';top.insertBefore(tools,top.lastElementChild);}
+  // Re-label claims that cannot be performed by a static browser demo.
+  // Keep the live DOM intact; update only copy that implies external integrations.
+  document.querySelectorAll('#land p, #land details p').forEach(el=>{
+    if(el.textContent.includes('Everything works through WhatsApp')) el.textContent='This browser demo previews WhatsApp and NFC workflows; no external service is connected.';
+    if(el.textContent.includes('Most hotels go live in 48 hours')) el.textContent='Implementation time depends on integrations, property setup and staff training.';
+    if(el.textContent.includes('GST invoices are generated automatically')) el.textContent='The demo previews GST billing and UPI checkout. Live tax and payment integrations require configuration.';
+  });
+  persist();
+})();
+</script>
+
 </body>
 </html>
