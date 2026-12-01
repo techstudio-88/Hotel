@@ -417,5 +417,20 @@ function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
 const apply=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart').forEach((el,i)=>{if(el.dataset.seraiPolishedV3)return;el.dataset.seraiPolishedV3='1';const icon=document.createElement('span');icon.className='serai-card-icon';icon.setAttribute('aria-hidden','true');icon.textContent=iconFor(el);const glow=document.createElement('span');glow.className='serai-card-glow';glow.setAttribute('aria-hidden','true');el.append(icon,glow);el.style.animationDelay=Math.min(i%8,7)*32+'ms'});apply();new MutationObserver(apply).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})})();
 </script>
 
+
+<!-- serai-os-card-depth-v4 -->
+<style>
+/* Larger surfaces get a wider, deeper ambient shadow instead of the same small-card treatment. */
+#app .card[data-serai-depth="large"],#app .sa-card[data-serai-depth="large"],#app .sa-chart[data-serai-depth="large"]{box-shadow:0 12px 34px rgba(20,65,57,.105),0 4px 12px rgba(20,65,57,.055),0 0 38px rgba(20,184,166,.055),inset 0 1px 0 rgba(255,255,255,.76)}
+#app .card[data-serai-depth="large"] .serai-card-glow,#app .sa-card[data-serai-depth="large"] .serai-card-glow,#app .sa-chart[data-serai-depth="large"] .serai-card-glow{width:190px;height:165px;right:-48px;bottom:-58px;background:radial-gradient(ellipse at center,rgba(20,184,166,.3) 0%,rgba(20,184,166,.13) 42%,transparent 74%);filter:blur(11px);opacity:1}
+#app .card[data-serai-depth="large"]:hover,#app .sa-card[data-serai-depth="large"]:hover,#app .sa-chart[data-serai-depth="large"]:hover{box-shadow:0 22px 52px rgba(20,65,57,.16),0 8px 20px rgba(20,65,57,.075),0 0 54px rgba(20,184,166,.105),0 0 0 3px rgba(20,184,166,.055),inset 0 1px 0 rgba(255,255,255,.8)}
+#app .card[data-serai-depth="medium"],#app .sa-card[data-serai-depth="medium"],#app .sa-chart[data-serai-depth="medium"]{box-shadow:0 8px 24px rgba(20,65,57,.08),0 2px 7px rgba(20,65,57,.045),0 0 24px rgba(20,184,166,.035)}
+#app .card[data-serai-depth="medium"] .serai-card-glow,#app .sa-card[data-serai-depth="medium"] .serai-card-glow,#app .sa-chart[data-serai-depth="medium"] .serai-card-glow{width:150px;height:132px;right:-38px;bottom:-46px;opacity:.95}
+@media(max-width:640px){#app .card[data-serai-depth="large"],#app .sa-card[data-serai-depth="large"],#app .sa-chart[data-serai-depth="large"]{box-shadow:0 9px 26px rgba(20,65,57,.11),0 3px 9px rgba(20,65,57,.05),0 0 28px rgba(20,184,166,.045)}}
+</style>
+<script>
+(()=>{const cards=()=>document.querySelectorAll('#app .card,#app .sa-card,#app .sa-chart');const size=()=>cards().forEach(el=>{const r=el.getBoundingClientRect();const large=r.width>=460||r.height>=250;const medium=!large&&(r.width>=300||r.height>=170);el.dataset.seraiDepth=large?'large':medium?'medium':'compact'});size();if('ResizeObserver'in window){const ro=new ResizeObserver(size);cards().forEach(el=>ro.observe(el));new MutationObserver(()=>{cards().forEach(el=>{if(!el.dataset.seraiDepth)ro.observe(el)});size()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}else new MutationObserver(size).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});window.addEventListener('resize',size,{passive:true})})();
+</script>
+
 </body>
 </html>
